@@ -1,6 +1,6 @@
 # CS F407 — Artificial Intelligence Labs
 
-Six laboratory submissions. Each folder contains an executed Jupyter notebook, a
+Seven laboratory submissions. Each folder contains an executed Jupyter notebook, a
 written report, and the lab handout it was built from.
 
 | Lab | Topic | Contents |
@@ -11,6 +11,7 @@ written report, and the lab handout it was built from.
 | [BN_Lab/](BN_Lab/) | Bayesian networks & n-gram LMs | `BN_lab.ipynb`, `REPORT.md`, handout |
 | [Neural_Models/](Neural_Models/) | Backprop, activations, output layers | `neural_models_lab.ipynb`, `REPORT.md`, handout |
 | [Transformers_Lab/](Transformers_Lab/) | Pretrained transformer families | `transformers_lab.ipynb`, `REPORT.md` |
+| [RL_Lab/](RL_Lab/) | Q-learning, DQN, two-robot coordination | `rl_lab.ipynb`, `REPORT.md`, handout |
 
 ## Running
 
@@ -27,7 +28,7 @@ are fixed, so the numbers in each `REPORT.md` reproduce exactly. Two extras:
 
 Approximate runtimes: Agents, Search, Logic and BN are 1–2 seconds each; Neural
 Models is ~100 s (multi-seed sweeps); Transformers is ~25 s once weights are
-cached.
+cached; RL is ~2 minutes (six two-robot DQN runs).
 
 ## Approach
 
@@ -60,6 +61,12 @@ Some of the results that came out of that:
 - **Transformers** — causal masking is verified rather than assumed, and
   greedy-vs-beam decoding is shown on a sentence where they actually diverge
   ("I saw her duck" — greedy drops the word entirely).
+- **RL** — every test suite is run against deliberately broken mutants (e.g.
+  `done = terminated or truncated`, which trains fine and still finds the goal)
+  to show the tests would catch it. The two-robot DQN *fails* at the handout's
+  60k-step budget — one run with 70% training success never completes greedily —
+  and the failed runs are kept and diagnosed against the exact joint $Q^*$
+  before the budget is raised to 150k, where four of four seeds succeed.
 
 Each report states explicitly which parts were designed by hand, what an LLM
 contributed, and what had to be corrected before the generated code was accepted.
